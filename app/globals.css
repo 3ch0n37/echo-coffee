@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Font references use @theme (not inline) since they reference next/font CSS variables */
+@theme {
+  --font-sans:  var(--font-geist-sans), ui-sans-serif, system-ui;
+  --font-mono:  var(--font-geist-mono), ui-monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia;
+
+  --shadow-card:  0 1px 0 rgba(35,24,18,0.04), 0 8px 24px -16px rgba(35,24,18,0.18);
+  --shadow-sheet: 0 -10px 40px -10px rgba(35,24,18,0.35);
+  --shadow-bezel: 0 30px 80px -20px rgba(35,24,18,0.35), 0 0 0 1px rgba(35,24,18,0.06);
+
+  --animate-sheet:  sheet-in .32s cubic-bezier(.2,.8,.2,1) both;
+  --animate-fade:   fade-in .2s ease both;
+  --animate-screen: screen-in .26s cubic-bezier(.2,.8,.2,1) both;
+  --animate-toast:  toast-in .25s cubic-bezier(.2,.8,.2,1) both;
 }
 
+/* Direct color values use @theme inline for opacity modifier support */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream:    #F6F1E8;
+  --color-parch:    #EFE7D8;
+  --color-crust:    #E5D9C2;
+  --color-ink:      #231812;
+  --color-ink2:     #4A372C;
+  --color-mute:     #8A7867;
+  --color-espresso: #2A1B12;
+  --color-crema:    #C58A4B;
+  --color-caramel:  #A86A35;
+  --color-sage:     #7A8869;
+  --color-ruby:     #A8412E;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes sheet-in  { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes fade-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes screen-in { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes toast-in  { from { transform: translateY(-12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pulse-ring {
+  0%   { transform: scale(.6); opacity: .6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes steam {
+  0%   { transform: translateY(0) scaleX(1);    opacity: 0; }
+  20%  {                                         opacity: .6; }
+  100% { transform: translateY(-18px) scaleX(.5); opacity: 0; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body { background: #1c130d; }
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+
+.steam path { animation: steam 2.6s ease-in-out infinite; transform-origin: bottom center; }
+.steam path:nth-child(2) { animation-delay: .7s; }
+.steam path:nth-child(3) { animation-delay: 1.3s; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.font-serif-it {
+  font-family: var(--font-instrument-serif), ui-serif, Georgia;
+  font-style: italic;
+}
+
+.ring-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  animation: pulse-ring .9s ease-out forwards;
 }
