@@ -1,9 +1,5 @@
-'use client'
-
-import dynamic from 'next/dynamic'
-
-const CoffeeTracker = dynamic(() => import('./components/coffee-tracker'), { ssr: false })
+import HomeView from './_components/home-view'
 
 export default function Page() {
-  return <CoffeeTracker />
+  return <HomeView />
 }
