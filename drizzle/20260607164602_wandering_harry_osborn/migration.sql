@@ -1,0 +1,1 @@
+ALTER TABLE "coffee_events" RENAME COLUMN "price_usd" TO "price";
