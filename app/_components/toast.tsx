@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastCtx.Provider value={push}>
       {children}
       {toast && (
-        <div className="pointer-events-none absolute top-3 inset-x-0 flex justify-center z-[60] animate-toast">
+        <div className="pointer-events-none fixed top-3 inset-x-0 flex justify-center z-60 animate-toast">
           <div className={`pointer-events-auto flex items-center gap-2 rounded-full px-4 py-2 text-sm shadow-card
             ${toast.kind === 'success' ? 'bg-espresso text-cream' : 'bg-ruby text-cream'}`}>
             {toast.kind === 'success' && <Check className="w-4 h-4"/>}

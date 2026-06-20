@@ -45,7 +45,7 @@
   100% { transform: translateY(-18px) scaleX(.5); opacity: 0; }
 }
 
-html, body { background: #1c130d; }
+html, body { background: #EFE7D8; }
 
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

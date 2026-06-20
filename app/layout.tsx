@@ -32,12 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
     >
       <body>
-        <div className="min-h-screen w-full grid place-items-center bg-[#1c130d] p-0 md:p-8">
-          <div className="relative bg-parch text-ink w-full md:w-105 h-dvh md:h-220 md:rounded-[44px] overflow-hidden md:shadow-bezel md:border md:border-black/10">
-            <ClientProviders>
-              {children}
-            </ClientProviders>
-          </div>
+        <div className="relative min-h-dvh w-full bg-parch text-ink">
+          <ClientProviders>
+            {children}
+          </ClientProviders>
         </div>
       </body>
     </html>
