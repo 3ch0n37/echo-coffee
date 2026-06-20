@@ -26,7 +26,7 @@ export function computeDerived(events: CoffeeEvent[]): DerivedState {
     const next = d.getTime() + 24*3600*1000
     const count = sorted.filter(e => e.type === 'shot' && new Date(e.at).getTime() >= d.getTime() && new Date(e.at).getTime() < next).length
     days.push({
-      label: d.toLocaleDateString(undefined, { weekday: 'narrow' }),
+      label: d.toLocaleDateString('en-US', { weekday: 'narrow' }),
       date: d.toISOString(),
       count,
     })

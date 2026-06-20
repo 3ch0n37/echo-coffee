@@ -24,7 +24,7 @@ export function ActivityRow({ ev }: { ev: CoffeeEvent }) {
       <div className="h-8 w-8 rounded-full bg-parch grid place-items-center text-ink2">{icon}</div>
       <div className="flex-1 min-w-0">
         <div className="text-[14px] text-ink truncate">{title}</div>
-        <div className="text-[11px] text-mute">{relTime(ev.at)} · {new Date(ev.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</div>
+        <div className="text-[11px] text-mute">{relTime(ev.at)} · {new Date(ev.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</div>
       </div>
       {right}
     </div>

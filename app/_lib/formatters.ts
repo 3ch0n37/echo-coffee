@@ -8,10 +8,10 @@ export function relTime(iso: string): string {
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
   const days = Math.floor(diff / 86400)
   if (days < 7) return `${days}d ago`
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 
 export const fmtMoney = (n: number): string => `$${n.toFixed(2)}`
 export const fmtKg    = (n: number): string => `${n.toFixed(2)} kg`
 export const fmtDate  = (iso: string): string =>
-  new Date(iso).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+  new Date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
