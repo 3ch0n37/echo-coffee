@@ -1,10 +1,10 @@
 'use client'
 
-import { Cup, Bag, Coin, Bars, Plus } from '../_icons'
+import { Cup, Bag, Coin, Bars, Plus, Gear } from '../_icons'
 import { BagGauge } from './bag-gauge'
 import { ActivityRow } from './activity-row'
+import { useSettings } from './settings'
 import { relTime } from '../_lib/formatters'
-import { SHOT_KG } from '../_lib/constants'
 import type { DerivedState } from '../_lib/types'
 
 interface HomeProps {
@@ -12,12 +12,14 @@ interface HomeProps {
   onAction: (action: 'refill' | 'cafe') => void
   onShot: () => void
   onStats: () => void
+  onSettings: () => void
   lastShotKey: number
 }
 
-export function Home({ derived, onAction, onShot, onStats, lastShotKey }: HomeProps) {
+export function Home({ derived, onAction, onShot, onStats, onSettings, lastShotKey }: HomeProps) {
   const { remainingKg, bagKg, remainingPct, shotsToday, lastRefill, sorted } = derived
-  const shotsLeft = Math.floor(remainingKg / SHOT_KG)
+  const { settings } = useSettings()
+  const shotsLeft = Math.floor(remainingKg / (settings.shotGrams / 1000))
   const recent = sorted.slice(0, 4)
 
   return (
@@ -32,11 +34,17 @@ export function Home({ derived, onAction, onShot, onStats, lastShotKey }: HomePr
               </div>
               <div className="font-serif-it text-[26px] lg:text-[32px] text-espresso leading-tight">good morning</div>
             </div>
-            <div className="text-right">
-              <div className="font-mono text-[11px] text-mute uppercase tracking-wider">today</div>
-              <div className="font-mono text-[15px] text-ink2 tabular-nums">
-                {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            <div className="flex items-center gap-2">
+              <div className="text-right">
+                <div className="font-mono text-[11px] text-mute uppercase tracking-wider">today</div>
+                <div className="font-mono text-[15px] text-ink2 tabular-nums">
+                  {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                </div>
               </div>
+              <button onClick={onSettings} aria-label="settings"
+                className="h-9 w-9 grid place-items-center rounded-full text-ink2 hover:bg-parch active:bg-crust transition">
+                <Gear className="w-5 h-5"/>
+              </button>
             </div>
           </div>
 
@@ -79,7 +87,7 @@ export function Home({ derived, onAction, onShot, onStats, lastShotKey }: HomePr
                 <div className="font-serif-it text-[26px] leading-none">
                   espresso <span className="opacity-70">@ home</span>
                 </div>
-                <div className="text-[12px] text-cream/60 mt-1.5">tap to log a shot · {SHOT_KG * 1000}g per pull</div>
+                <div className="text-[12px] text-cream/60 mt-1.5">tap to log a shot · {settings.shotGrams}g per pull</div>
               </div>
               <Plus className="w-5 h-5 text-cream/70 group-active:rotate-90 transition"/>
             </button>

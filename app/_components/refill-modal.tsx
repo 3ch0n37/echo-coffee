@@ -4,7 +4,9 @@ import { useState, useEffect } from 'react'
 import { Sheet } from './sheet'
 import { Field, inputCx } from './field'
 import { Toggle } from './toggle'
+import { useSettings } from './settings'
 import { today, fmtDate, fmtKg } from '../_lib/formatters'
+import { currencySymbol } from '../_lib/settings'
 import type { CoffeeEvent } from '../_lib/types'
 
 interface RefillModalProps {
@@ -15,6 +17,7 @@ interface RefillModalProps {
 }
 
 export function RefillModal({ open, onClose, onSave, lastRefill }: RefillModalProps) {
+  const { settings } = useSettings()
   const [date, setDate]     = useState(today())
   const [bought, setBought] = useState(true)
   const [amount, setAmount] = useState('1.00')
@@ -66,7 +69,7 @@ export function RefillModal({ open, onClose, onSave, lastRefill }: RefillModalPr
               </Field>
               <Field label="price">
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-mute text-[15px]">$</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-mute text-[15px]">{currencySymbol(settings.currency)}</span>
                   <input type="number" inputMode="decimal" step="0.01" min="0" value={price}
                     onChange={e => setPrice(e.target.value)}
                     className={inputCx + ' tabular-nums pl-8'} placeholder="0.00"/>

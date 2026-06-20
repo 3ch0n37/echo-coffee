@@ -1,8 +1,12 @@
+'use client'
+
 import { Cup, Bag, Coin } from '../_icons'
-import { relTime, fmtMoney, fmtKg } from '../_lib/formatters'
+import { useFormat } from './settings'
+import { relTime, fmtKg } from '../_lib/formatters'
 import type { CoffeeEvent } from '../_lib/types'
 
 export function ActivityRow({ ev }: { ev: CoffeeEvent }) {
+  const fmt = useFormat()
   let icon: React.ReactNode, title: string, right: React.ReactNode
 
   if (ev.type === 'shot') {
@@ -12,11 +16,11 @@ export function ActivityRow({ ev }: { ev: CoffeeEvent }) {
   } else if (ev.type === 'cafe') {
     icon  = <Coin className="w-4 h-4"/>
     title = ev.place ?? 'café'
-    right = <span className="text-ink2 text-[13px] tabular-nums font-mono">{fmtMoney(ev.priceUsd ?? 0)}</span>
+    right = <span className="text-ink2 text-[13px] tabular-nums font-mono">{fmt.money(ev.priceUsd ?? 0)}</span>
   } else {
     icon  = <Bag className="w-4 h-4"/>
     title = ev.amountKg ? `refill · ${fmtKg(ev.amountKg)}` : 'refill (level top-off)'
-    right = <span className="text-ink2 text-[13px] tabular-nums font-mono">{ev.priceUsd ? fmtMoney(ev.priceUsd) : '—'}</span>
+    right = <span className="text-ink2 text-[13px] tabular-nums font-mono">{ev.priceUsd ? fmt.money(ev.priceUsd) : '—'}</span>
   }
 
   return (
@@ -24,7 +28,7 @@ export function ActivityRow({ ev }: { ev: CoffeeEvent }) {
       <div className="h-8 w-8 rounded-full bg-parch grid place-items-center text-ink2">{icon}</div>
       <div className="flex-1 min-w-0">
         <div className="text-[14px] text-ink truncate">{title}</div>
-        <div className="text-[11px] text-mute">{relTime(ev.at)} · {new Date(ev.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}</div>
+        <div className="text-[11px] text-mute">{relTime(ev.at)} · {fmt.time(ev.at)}</div>
       </div>
       {right}
     </div>

@@ -4,8 +4,10 @@ import { useState, useEffect } from 'react'
 import { Sheet } from './sheet'
 import { Field, inputCx } from './field'
 import { Segmented } from './segmented'
+import { useSettings } from './settings'
 import { Briefcase, Pin } from '../_icons'
 import { nowIso } from '../_lib/formatters'
+import { currencySymbol } from '../_lib/settings'
 import type { CoffeeEvent } from '../_lib/types'
 
 interface CafeModalProps {
@@ -17,6 +19,7 @@ interface CafeModalProps {
 const RECENT_PLACES = ['Verve', 'Blue Bottle', 'Sightglass']
 
 export function CafeModal({ open, onClose, onSave }: CafeModalProps) {
+  const { settings } = useSettings()
   const [place, setPlace]             = useState('@ work')
   const [customPlace, setCustomPlace] = useState('')
   const [price, setPrice]             = useState('')
@@ -61,7 +64,7 @@ export function CafeModal({ open, onClose, onSave }: CafeModalProps) {
 
         <Field label="price">
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-mute text-[18px]">$</span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-mute text-[18px]">{currencySymbol(settings.currency)}</span>
             <input type="number" inputMode="decimal" step="0.25" min="0" value={price}
               onChange={e => setPrice(e.target.value)}
               className={inputCx + ' tabular-nums pl-8 text-[20px] py-4'} placeholder="0.00"

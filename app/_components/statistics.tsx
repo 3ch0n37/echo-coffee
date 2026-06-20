@@ -3,7 +3,8 @@
 import { Back } from '../_icons'
 import { ActivityRow } from './activity-row'
 import { StatCard } from './stat-card'
-import { fmtMoney, fmtKg } from '../_lib/formatters'
+import { useFormat } from './settings'
+import { fmtKg } from '../_lib/formatters'
 import type { DerivedState } from '../_lib/types'
 
 interface StatisticsProps {
@@ -13,6 +14,7 @@ interface StatisticsProps {
 
 export function Statistics({ derived, onBack }: StatisticsProps) {
   const { shotsToday, shotsWeek, cafeWeekSpend, cafeMonthSpend, consumedKg, days, sorted } = derived
+  const fmtMoney = useFormat().money
   const max         = Math.max(1, ...days.map(d => d.count))
   const totalShots  = sorted.filter(e => e.type === 'shot').length
   const totalCafe   = sorted.filter(e => e.type === 'cafe').reduce((a, e) => a + (e.priceUsd ?? 0), 0)

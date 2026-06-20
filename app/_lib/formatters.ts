@@ -11,7 +11,17 @@ export function relTime(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 
-export const fmtMoney = (n: number): string => `$${n.toFixed(2)}`
+import { currencySymbol, type CurrencyCode, type TimeFormat } from './settings'
+
+export const fmtMoney = (n: number, currency: CurrencyCode = 'EUR'): string =>
+  `${currencySymbol(currency)}${n.toFixed(2)}`
 export const fmtKg    = (n: number): string => `${n.toFixed(2)} kg`
 export const fmtDate  = (iso: string): string =>
   new Date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+export const fmtTime  = (iso: string, format: TimeFormat = '24h'): string =>
+  new Date(iso).toLocaleTimeString(
+    format === '24h' ? 'en-GB' : 'en-US',
+    format === '24h'
+      ? { hour: '2-digit', minute: '2-digit', hour12: false }
+      : { hour: 'numeric', minute: '2-digit', hour12: true },
+  )
