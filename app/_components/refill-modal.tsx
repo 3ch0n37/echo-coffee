@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Sheet } from './sheet'
 import { Field, inputCx } from './field'
 import { Toggle } from './toggle'
@@ -23,10 +23,6 @@ export function RefillModal({ open, onClose, onSave, lastRefill }: RefillModalPr
   const [amount, setAmount] = useState('1.00')
   const [price, setPrice]   = useState('28.00')
   const [brand, setBrand]   = useState('')
-
-  useEffect(() => {
-    if (open) { setDate(today()); setBought(true); setAmount('1.00'); setPrice('28.00'); setBrand('') }
-  }, [open])
 
   const submit = () => {
     const ev: Omit<CoffeeEvent, 'id'> = {

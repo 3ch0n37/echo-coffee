@@ -51,12 +51,14 @@ export default function HomeView() {
         lastShotKey={lastShotKey}
       />
       <RefillModal
+        key={`refill-${sheet === 'refill'}`}
         open={sheet === 'refill'}
         onClose={() => setSheet(null)}
         onSave={saveRefill}
         lastRefill={derived.lastRefill}
       />
       <CafeModal
+        key={`cafe-${sheet === 'cafe'}`}
         open={sheet === 'cafe'}
         onClose={() => setSheet(null)}
         onSave={saveCafe}

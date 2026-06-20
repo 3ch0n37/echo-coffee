@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Sheet } from './sheet'
 import { Field, inputCx } from './field'
 import { Segmented } from './segmented'
@@ -23,10 +23,6 @@ export function CafeModal({ open, onClose, onSave }: CafeModalProps) {
   const [place, setPlace]             = useState('@ work')
   const [customPlace, setCustomPlace] = useState('')
   const [price, setPrice]             = useState('')
-
-  useEffect(() => {
-    if (open) { setPlace('@ work'); setCustomPlace(''); setPrice('') }
-  }, [open])
 
   const submit = () => {
     const finalPlace = place === 'other' ? (customPlace.trim() || 'other') : place
