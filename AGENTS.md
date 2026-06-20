@@ -14,3 +14,17 @@ This project uses [bun](https://bun.sh). Use bun in place of node/npm:
 - `bun add` / `bun remove` — not `npm install` / `npm uninstall`
 
 The lockfile is `bun.lock`. Don't introduce `package-lock.json` or run npm/yarn/pnpm.
+
+# Next.js DevTools MCP server
+
+This project ships a `next-devtools` MCP server (configured in `.mcp.json`, run via
+`bunx -y next-devtools-mcp@latest`). It exposes Next.js documentation and tools, plus
+direct interaction with the running dev app.
+
+- When its `mcp__next-devtools__*` tools are available, prefer them for Next.js
+  questions and for inspecting the running app — they reflect this installed version,
+  which (as noted above) differs from training data.
+- For app interaction, the dev server must be running (`bun run dev`).
+- It's a project-scoped server, so it needs a one-time approval in Claude Code (run
+  `claude` and approve it). Until approved, the tools won't appear; fall back to reading
+  `node_modules/next/dist/docs/`.
