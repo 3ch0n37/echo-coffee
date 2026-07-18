@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-
 # Shared base: pin the exact Bun + Alpine version for reproducible builds.
 FROM oven/bun:1.3.14-alpine AS base
 
@@ -20,6 +18,9 @@ RUN bun run build
 
 # --- runner: minimal production image ---
 FROM base AS runner
+LABEL org.opencontainers.image.source=https://github.com/3ch0n37/echo-coffee
+LABEL org.opencontainers.image.description="A simple coffee tracker application"
+
 WORKDIR /app
 
 ENV NODE_ENV=production
