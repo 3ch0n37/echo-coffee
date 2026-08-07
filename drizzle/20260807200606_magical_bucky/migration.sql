@@ -1,0 +1,1 @@
+ALTER TABLE "coffee_events" DROP COLUMN "amount_kg";
