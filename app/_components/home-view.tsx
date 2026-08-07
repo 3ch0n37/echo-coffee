@@ -5,19 +5,20 @@ import { useRouter } from 'next/navigation'
 import { useEvents } from '../_lib/use-events'
 import { useDerived } from '../_lib/use-derived'
 import { useToast } from './toast'
-import { useFormat, useShotKg } from './settings'
+import { useFormat, useShotG, useHopperG } from './settings'
 import { Home } from './home'
 import { RefillModal } from './refill-modal'
+import { PurchaseModal } from './purchase-modal'
 import { CafeModal } from './cafe-modal'
 import { SettingsModal } from './settings-modal'
-import { nowIso, fmtKg } from '../_lib/formatters'
+import { nowIso, fmtWeight, fmtG } from '../_lib/formatters'
 import type { CoffeeEvent } from '../_lib/types'
 
 export default function HomeView() {
   const router = useRouter()
   const { events, addEvent } = useEvents()
-  const derived = useDerived(events, useShotKg())
-  const [sheet, setSheet]             = useState<'refill' | 'cafe' | 'settings' | null>(null)
+  const derived = useDerived(events, useShotG(), useHopperG())
+  const [sheet, setSheet]             = useState<'refill' | 'purchase' | 'cafe' | 'settings' | null>(null)
   const [lastShotKey, setLastShotKey] = useState(0)
   const toast = useToast()
   const fmt = useFormat()
@@ -31,7 +32,13 @@ export default function HomeView() {
   const saveRefill = async (ev: Omit<CoffeeEvent, 'id'>) => {
     await addEvent(ev)
     setSheet(null)
-    toast(ev.amountKg ? `refilled · ${fmtKg(ev.amountKg)}` : 'refill logged')
+    toast(ev.amountG ? `hopper refilled · ${fmtG(ev.amountG)}` : 'refill logged')
+  }
+
+  const savePurchase = async (ev: Omit<CoffeeEvent, 'id'>) => {
+    await addEvent(ev)
+    setSheet(null)
+    toast(`${fmtWeight(ev.amountG ?? 0)} to storage`)
   }
 
   const saveCafe = async (ev: Omit<CoffeeEvent, 'id'>) => {
@@ -56,6 +63,18 @@ export default function HomeView() {
         onClose={() => setSheet(null)}
         onSave={saveRefill}
         lastRefill={derived.lastRefill}
+        hopperG={derived.hopperG}
+        capacityG={derived.hopperCapacityG}
+        storageG={derived.storageG}
+      />
+      <PurchaseModal
+        key={`purchase-${sheet === 'purchase'}`}
+        open={sheet === 'purchase'}
+        onClose={() => setSheet(null)}
+        onSave={savePurchase}
+        lastPurchase={derived.lastPurchase}
+        storageG={derived.storageG}
+        capacityG={derived.hopperCapacityG}
       />
       <CafeModal
         key={`cafe-${sheet === 'cafe'}`}

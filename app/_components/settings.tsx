@@ -54,7 +54,12 @@ export function useFormat() {
   }), [settings])
 }
 
-/** Espresso shot size in kg, derived from the configured grams-per-pull. */
-export function useShotKg(): number {
-  return useSettings().settings.shotGrams / 1000
+/** Espresso shot size in whole grams. */
+export function useShotG(): number {
+  return Math.round(useSettings().settings.shotGrams)
+}
+
+/** Hopper capacity in whole grams. */
+export function useHopperG(): number {
+  return Math.round(useSettings().settings.hopperGrams)
 }

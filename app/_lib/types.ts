@@ -1,8 +1,15 @@
 export interface CoffeeEvent {
   id: string
-  type: 'shot' | 'refill' | 'cafe'
+  /**
+   * purchase — beans bought, added to storage.
+   * refill   — beans moved from storage into the grinder hopper (amountG = amount moved).
+   * shot     — an espresso pulled at home, drains the hopper.
+   * cafe     — a coffee bought out.
+   */
+  type: 'shot' | 'refill' | 'cafe' | 'purchase'
   at: string
-  amountKg?: number
+  /** Beans, in whole grams. */
+  amountG?: number
   priceUsd?: number
   brand?: string
   place?: string
@@ -21,11 +28,19 @@ export interface DayData {
 export interface DerivedState {
   sorted: CoffeeEvent[]
   lastRefill: CoffeeEvent | undefined
+  lastPurchase: CoffeeEvent | undefined
   shotsSinceRefill: number
-  consumedKg: number
-  bagKg: number
-  remainingKg: number
-  remainingPct: number
+  consumedG: number
+  totalConsumedG: number
+  /** Beans currently in the hopper, in grams. */
+  hopperG: number
+  hopperCapacityG: number
+  /** Hopper fill as a 0–1 ratio, for rendering the gauge. */
+  hopperPct: number
+  /** Unopened / leftover beans waiting to go into the hopper, in grams. */
+  storageG: number
+  /** Whole hopper-fills left in storage. */
+  refillsLeft: number
   shotsToday: number
   shotsWeek: number
   cafeWeekSpend: number

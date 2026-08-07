@@ -14,18 +14,23 @@ function toClient(row: Row): CoffeeEvent {
     id: row.id,
     type: row.type,
     at: row.at.toISOString(),
-    amountKg: row.amountKg ?? undefined,
+    amountG: row.amountG ?? undefined,
     priceUsd: row.price != null ? Number(row.price) : undefined,
     brand: row.brand ?? undefined,
     place: row.place ?? undefined,
   }
 }
 
+// amount_g is an integer column; round at the boundary so a stray fractional
+// gram from a client is a no-op rather than a insert-time error.
+const toGrams = (g: number | null | undefined): number | null =>
+  g != null ? Math.round(g) : null
+
 function toInsert(input: Omit<CoffeeEvent, "id">): NewCoffeeEvent {
   return {
     type: input.type,
     at: new Date(input.at),
-    amountKg: input.amountKg ?? null,
+    amountG: toGrams(input.amountG),
     price: input.priceUsd != null ? String(input.priceUsd) : null,
     brand: input.brand ?? null,
     place: input.place ?? null,
@@ -54,7 +59,7 @@ export async function updateEvent(
   const set: Partial<NewCoffeeEvent> = {}
   if (patch.type !== undefined)     set.type = patch.type
   if (patch.at !== undefined)       set.at = new Date(patch.at)
-  if (patch.amountKg !== undefined) set.amountKg = patch.amountKg ?? null
+  if (patch.amountG !== undefined)  set.amountG = toGrams(patch.amountG)
   if (patch.priceUsd !== undefined) set.price = patch.priceUsd != null ? String(patch.priceUsd) : null
   if (patch.brand !== undefined)    set.brand = patch.brand ?? null
   if (patch.place !== undefined)    set.place = patch.place ?? null
