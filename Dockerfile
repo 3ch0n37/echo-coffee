@@ -1,11 +1,11 @@
-# Shared base: pin the exact Bun + Alpine version for reproducible builds.
-FROM oven/bun:1.3.14-alpine AS base
+# Shared base: pin the exact Node + Alpine version for reproducible builds.
+FROM node:24.19.0-alpine AS base
 
 # --- deps: install dependencies from the lockfile only (cached layer) ---
 FROM base AS deps
 WORKDIR /app
-COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # --- builder: build the Next.js app in standalone mode ---
 FROM base AS builder
@@ -14,7 +14,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Don't phone home during the build.
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN bun run build
+RUN npm run build
 
 # --- runner: minimal production image ---
 FROM base AS runner
@@ -28,15 +28,15 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
-# Run as the unprivileged user that ships with the Bun image.
-USER bun
+# Run as the unprivileged user that ships with the Node image.
+USER node
 
 # Standalone output already contains the minimal node_modules and server.js.
-COPY --from=builder --chown=bun:bun /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/standalone ./
 # Static assets and public files are not bundled into standalone; copy them in.
-COPY --from=builder --chown=bun:bun /app/.next/static ./.next/static
-COPY --from=builder --chown=bun:bun /app/public ./public
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+COPY --from=builder --chown=node:node /app/public ./public
 
 EXPOSE 3000
 
-CMD ["bun", "server.js"]
+CMD ["node", "server.js"]
