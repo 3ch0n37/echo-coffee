@@ -12,7 +12,7 @@ Tailwind CSS. Coffee events are persisted in Postgres via [Drizzle ORM](https://
 
 ## Prerequisites
 
-- [Bun](https://bun.sh) — this project uses Bun as its package manager and runtime
+- [Node.js](https://nodejs.org) — this project uses npm as its package manager and Node.js as its runtime
 - A Postgres database. The app is written against [Neon](neon.tech), but can connect to any
 Postgres instance.
 
@@ -21,7 +21,7 @@ Postgres instance.
 1. Install dependencies:
 
    ```bash
-   bun install
+   npm install
    ```
 
 2. Create your environment file from the example and fill in your database connection string:
@@ -45,14 +45,14 @@ Migrations live in the [`drizzle/`](drizzle/) directory and are managed with
 Apply the existing migrations to your database:
 
 ```bash
-bunx drizzle-kit migrate
+npx drizzle-kit migrate
 ```
 
 After changing the schema, generate a new migration and apply it:
 
 ```bash
-bunx drizzle-kit generate
-bunx drizzle-kit migrate
+npx drizzle-kit generate
+npx drizzle-kit migrate
 ```
 
 ## Running the app
@@ -60,7 +60,7 @@ bunx drizzle-kit migrate
 Start the development server:
 
 ```bash
-bun run dev
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -70,15 +70,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Build and start the app:
 
 ```bash
-bun run build
-bun run start
+npm run build
+npm run start
 ```
 
 A [`Dockerfile`](Dockerfile) is also provided for a standalone production build.
 
 ## Other scripts
 
-- `bun lint` — run ESLint.
+- `npm run lint` — run ESLint.
 
 
 ## Project status

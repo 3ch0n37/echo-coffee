@@ -27,17 +27,5 @@
     "eslint-config-next": "^16.2.10",
     "tailwindcss": "^4.3.2",
     "typescript": "^5.9.3"
-  },
-  "ignoreScripts": [
-    "sharp",
-    "unrs-resolver"
-  ],
-  "trustedDependencies": [
-    "sharp",
-    "unrs-resolver"
-  ],
-  "overrides": {
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3"
   }
 }

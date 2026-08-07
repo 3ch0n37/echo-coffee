@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "next-devtools": {
-      "command": "bunx",
+      "command": "npx",
       "args": ["next-devtools-mcp@latest"]
     }
   }
