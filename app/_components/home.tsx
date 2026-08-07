@@ -1,15 +1,15 @@
 'use client'
 
 import { Cup, Bag, Coin, Bars, Plus, Gear } from '../_icons'
-import { BagGauge } from './bag-gauge'
+import { HopperGauge } from './hopper-gauge'
 import { ActivityRow } from './activity-row'
 import { useSettings } from './settings'
-import { relTime } from '../_lib/formatters'
+import { relTime, fmtWeight } from '../_lib/formatters'
 import type { DerivedState } from '../_lib/types'
 
 interface HomeProps {
   derived: DerivedState
-  onAction: (action: 'refill' | 'cafe') => void
+  onAction: (action: 'refill' | 'cafe' | 'purchase') => void
   onShot: () => void
   onStats: () => void
   onSettings: () => void
@@ -17,9 +17,9 @@ interface HomeProps {
 }
 
 export function Home({ derived, onAction, onShot, onStats, onSettings, lastShotKey }: HomeProps) {
-  const { remainingKg, bagKg, remainingPct, shotsToday, lastRefill, sorted } = derived
+  const { hopperG, hopperCapacityG, hopperPct, storageG, refillsLeft, shotsToday, lastRefill, sorted } = derived
   const { settings } = useSettings()
-  const shotsLeft = Math.floor(remainingKg / (settings.shotGrams / 1000))
+  const shotsLeft = Math.floor(hopperG / settings.shotGrams)
   const recent = sorted.slice(0, 4)
 
   return (
@@ -55,7 +55,7 @@ export function Home({ derived, onAction, onShot, onStats, onSettings, lastShotK
                 : 'no refill yet'}
             </div>
             <div className="flex items-center gap-4">
-              <BagGauge pct={remainingPct} remainingKg={remainingKg} bagKg={bagKg} shotsLeft={shotsLeft}/>
+              <HopperGauge pct={hopperPct} hopperG={hopperG} capacityG={hopperCapacityG} shotsLeft={shotsLeft}/>
               <div className="flex-1 min-w-0">
                 <div className="text-[11px] uppercase tracking-[0.16em] text-mute">today</div>
                 <div className="font-serif-it text-[56px] leading-none text-espresso tabular-nums">{shotsToday}</div>
@@ -66,6 +66,21 @@ export function Home({ derived, onAction, onShot, onStats, onSettings, lastShotK
                   ))}
                 </div>
               </div>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-crust flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-[0.16em] text-mute">in storage</div>
+                <div className="font-mono text-[15px] text-ink2 tabular-nums mt-0.5 truncate">
+                  {fmtWeight(storageG)}
+                  <span className="text-mute"> · ~{refillsLeft} refill{refillsLeft === 1 ? '' : 's'}</span>
+                </div>
+              </div>
+              <button onClick={() => onAction('purchase')}
+                className="shrink-0 flex items-center gap-1.5 rounded-full border border-crust bg-parch px-3.5 py-2 text-[12px] text-ink2 hover:bg-crust active:scale-[.98] transition">
+                <Plus className="w-3.5 h-3.5"/>
+                buy beans
+              </button>
             </div>
           </div>
 
@@ -97,8 +112,8 @@ export function Home({ derived, onAction, onShot, onStats, onSettings, lastShotK
             <button onClick={() => onAction('refill')}
               className="rounded-[20px] bg-cream border border-crust shadow-card px-4 py-4 text-left hover:bg-white transition">
               <Bag className="w-5 h-5 text-caramel"/>
-              <div className="font-serif-it text-[20px] text-espresso leading-none mt-2">coffee refill</div>
-              <div className="text-[11px] text-mute mt-1">top up the hopper</div>
+              <div className="font-serif-it text-[20px] text-espresso leading-none mt-2">refill hopper</div>
+              <div className="text-[11px] text-mute mt-1">storage → hopper</div>
             </button>
             <button onClick={() => onAction('cafe')}
               className="rounded-[20px] bg-cream border border-crust shadow-card px-4 py-4 text-left hover:bg-white transition">

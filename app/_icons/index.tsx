@@ -14,6 +14,13 @@ export const Bag = ({ className = '' }: { className?: string }) => (
   </svg>
 )
 
+export const Hopper = ({ className = '' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 4h16l-6 9v6l-4 2v-8L4 4z"/>
+    <path d="M7.5 7.5h9"/>
+  </svg>
+)
+
 export const Coin = ({ className = '' }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="8"/>

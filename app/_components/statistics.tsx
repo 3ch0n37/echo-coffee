@@ -4,7 +4,7 @@ import { Back } from '../_icons'
 import { ActivityRow } from './activity-row'
 import { StatCard } from './stat-card'
 import { useFormat } from './settings'
-import { fmtKg } from '../_lib/formatters'
+import { fmtWeight } from '../_lib/formatters'
 import type { DerivedState } from '../_lib/types'
 
 interface StatisticsProps {
@@ -13,13 +13,13 @@ interface StatisticsProps {
 }
 
 export function Statistics({ derived, onBack }: StatisticsProps) {
-  const { shotsToday, shotsWeek, cafeWeekSpend, cafeMonthSpend, consumedKg, days, sorted } = derived
+  const { shotsToday, shotsWeek, cafeWeekSpend, cafeMonthSpend, totalConsumedG, days, sorted } = derived
   const fmtMoney = useFormat().money
-  const max         = Math.max(1, ...days.map(d => d.count))
-  const totalShots  = sorted.filter(e => e.type === 'shot').length
-  const totalCafe   = sorted.filter(e => e.type === 'cafe').reduce((a, e) => a + (e.priceUsd ?? 0), 0)
-  const totalRefill = sorted.filter(e => e.type === 'refill').reduce((a, e) => a + (e.priceUsd ?? 0), 0)
-  const avgPerDay   = (shotsWeek / 7).toFixed(1)
+  const max        = Math.max(1, ...days.map(d => d.count))
+  const totalShots = sorted.filter(e => e.type === 'shot').length
+  const totalCafe  = sorted.filter(e => e.type === 'cafe').reduce((a, e) => a + (e.priceUsd ?? 0), 0)
+  const totalBeans = sorted.filter(e => e.type === 'purchase').reduce((a, e) => a + (e.priceUsd ?? 0), 0)
+  const avgPerDay  = (shotsWeek / 7).toFixed(1)
 
   return (
     <div className="min-h-dvh flex flex-col animate-screen lg:items-center">
@@ -77,7 +77,7 @@ export function Statistics({ derived, onBack }: StatisticsProps) {
             <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
               <StatCard label="today"          value={shotsToday}               sub="shots pulled"/>
               <StatCard label="this month"     value={fmtMoney(cafeMonthSpend)} sub="at cafés"   accent="text-caramel"/>
-              <StatCard label="all-time shots" value={totalShots}               sub={`≈ ${fmtKg(consumedKg)} since refill`}/>
+              <StatCard label="all-time shots" value={totalShots}               sub={`≈ ${fmtWeight(totalConsumedG)} of beans`}/>
               <StatCard label="cafe total"     value={fmtMoney(totalCafe)}      sub="all-time"   accent="text-caramel"/>
             </div>
 
@@ -87,12 +87,12 @@ export function Statistics({ derived, onBack }: StatisticsProps) {
                 <div className="font-serif-it text-[28px] text-espresso tabular-nums">{fmtMoney(totalCafe)}</div>
                 <div className="text-mute text-[13px]">out</div>
                 <div className="text-mute">·</div>
-                <div className="font-serif-it text-[28px] text-espresso tabular-nums">{fmtMoney(totalRefill)}</div>
+                <div className="font-serif-it text-[28px] text-espresso tabular-nums">{fmtMoney(totalBeans)}</div>
                 <div className="text-mute text-[13px]">on beans</div>
               </div>
               <div className="text-[11px] text-mute mt-1.5">
-                {totalCafe > totalRefill
-                  ? `you'd save ${fmtMoney(totalCafe - totalRefill)} pulling more at home.`
+                {totalCafe > totalBeans
+                  ? `you'd save ${fmtMoney(totalCafe - totalBeans)} pulling more at home.`
                   : `home brewing is paying off — keep going.`}
               </div>
             </div>

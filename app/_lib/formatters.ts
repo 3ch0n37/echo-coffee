@@ -15,7 +15,10 @@ import { currencySymbol, type CurrencyCode, type TimeFormat } from './settings'
 
 export const fmtMoney = (n: number, currency: CurrencyCode = 'EUR'): string =>
   `${currencySymbol(currency)}${n.toFixed(2)}`
-export const fmtKg    = (n: number): string => `${n.toFixed(2)} kg`
+/** Beans in grams, always as grams — for hopper-scale amounts. */
+export const fmtG      = (g: number): string => `${g} g`
+/** Beans in grams, switching to kg once there's a kilo or more — for bag-scale amounts. */
+export const fmtWeight = (g: number): string => (g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${g} g`)
 export const fmtDate  = (iso: string): string =>
   new Date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
 export const fmtTime  = (iso: string, format: TimeFormat = '24h'): string =>

@@ -12,6 +12,7 @@ interface SettingsModalProps {
 }
 
 const SHOT_PRESETS = [16, 18, 20]
+const HOPPER_PRESETS = [150, 250, 350]
 
 export function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { settings, update } = useSettings()
@@ -41,14 +42,14 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
           />
         </Field>
 
-        <Field label="espresso shot" hint="grams of coffee per pull — used for bag tracking">
+        <Field label="espresso shot" hint="grams of coffee per pull — drains the hopper">
           <div className="relative">
             <input
-              type="number" inputMode="decimal" step="1" min="1"
+              type="number" inputMode="numeric" step="1" min="1"
               value={settings.shotGrams}
               onChange={e => {
-                const n = parseFloat(e.target.value)
-                if (!Number.isNaN(n) && n > 0) update({ shotGrams: n })
+                const n = Math.round(parseFloat(e.target.value))
+                if (Number.isFinite(n) && n > 0) update({ shotGrams: n })
               }}
               className={inputCx + ' tabular-nums pr-10'} placeholder="18"/>
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-mute text-[13px] font-mono">g</span>
@@ -58,6 +59,29 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               <button key={g} type="button" onClick={() => update({ shotGrams: g })}
                 className={`rounded-full px-3 py-1.5 text-[12px] transition
                   ${settings.shotGrams === g ? 'bg-espresso text-cream' : 'bg-parch text-ink2 hover:bg-crust'}`}>
+                {g}g
+              </button>
+            ))}
+          </div>
+        </Field>
+
+        <Field label="hopper size" hint="how much your grinder holds — a bag refills it this much at a time">
+          <div className="relative">
+            <input
+              type="number" inputMode="numeric" step="10" min="1"
+              value={settings.hopperGrams}
+              onChange={e => {
+                const n = Math.round(parseFloat(e.target.value))
+                if (Number.isFinite(n) && n > 0) update({ hopperGrams: n })
+              }}
+              className={inputCx + ' tabular-nums pr-10'} placeholder="250"/>
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-mute text-[13px] font-mono">g</span>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {HOPPER_PRESETS.map(g => (
+              <button key={g} type="button" onClick={() => update({ hopperGrams: g })}
+                className={`rounded-full px-3 py-1.5 text-[12px] transition
+                  ${settings.hopperGrams === g ? 'bg-espresso text-cream' : 'bg-parch text-ink2 hover:bg-crust'}`}>
                 {g}g
               </button>
             ))}
