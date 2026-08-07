@@ -1,0 +1,1 @@
+ALTER TABLE "coffee_events" ADD COLUMN "amount_g" integer;
